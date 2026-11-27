@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Préstamos Rubio</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="marca"><span class="marca-icon">$</span><div><strong>Préstamos</strong><small>RUBIO</small></div></div>
+      <p class="sidebar-caption">Tu control financiero, simple y ordenado.</p>
+      <nav class="menu"><button class="tab activo" data-tab="prestamos"><span>▣</span> Préstamos</button><button class="tab" data-tab="calendario"><span>◷</span> Calendario</button><button class="tab" data-tab="historial"><span>↺</span> Historial</button></nav>
+      <div class="sidebar-bottom"><div class="tasa-icon">%</div><div><strong>Tasa base</strong><small>20% predeterminada</small></div></div>
+    </aside>
+    <main class="content-shell">
+      <header class="topbar"><div><p class="breadcrumb">PANEL GENERAL</p><h1>Buenos días 👋</h1><p>Administra tus préstamos de forma rápida y clara.</p></div><div class="acciones-header"><button id="nuevo" class="primario nuevo-principal" style="display:inline-flex;align-items:center;justify-content:center;min-width:190px;background:#287d4d;color:#fff">+ Nuevo préstamo</button></div></header>
+      <section id="resumen" class="resumen"></section>
+      <section id="personas" class="personas"></section>
+      <section id="prestamos" class="vista visible"><div class="section-title"><div><p class="eyebrow">GESTIÓN</p><h2>Préstamos</h2><p class="subtitulo">Consulta tus operaciones y registra pagos.</p></div></div><div class="filtros"><div class="search-box">⌕<input id="buscar" placeholder="Buscar una persona..."></div><select id="estado"><option value="todos">Todos los estados</option><option value="activo">Activos</option><option value="pagado">Pagados</option></select><select id="orden"><option value="reciente">Más recientes</option><option value="mayor">Mayor saldo</option><option value="persona">Por persona</option></select></div><div id="lista"></div></section>
+      <section id="calendario" class="vista"><div class="section-title"><div><p class="eyebrow">ORGANIZACIÓN</p><h2>Calendario de pagos</h2><p class="subtitulo">Visualiza las cuotas pendientes por fecha.</p></div><input id="personaCalendario" placeholder="Filtrar persona..."></div><div id="cuotas"></div></section>
+      <section id="historial" class="vista"><div class="section-title"><div><p class="eyebrow">SEGUIMIENTO</p><h2>Historial</h2><p class="subtitulo">Todos los cambios y pagos quedan registrados.</p></div><input id="buscarHistorial" placeholder="Buscar en historial..."></div><div id="eventos"></div></section>
+    </main>
+  </div>
+  <dialog id="dialogo"><form id="formulario"><button type="button" id="cerrar" class="cerrar">×</button><p class="eyebrow">NUEVA OPERACIÓN</p><h2>Crear préstamo</h2><p class="ayuda">Todos los valores se manejan en pesos colombianos (COP). Escribe el monto y los puntos aparecerán solos.</p><label>Persona<input name="persona" required placeholder="Ej. María López"></label><label>Monto prestado (COP)<input name="monto" type="text" inputmode="numeric" autocomplete="off" required placeholder="150.000"></label><label>Fecha de inicio<input name="inicio" type="date" required></label><label>Número de cuotas<input name="cuotas" type="number" min="1" max="60" step="1" value="4" required></label><label>Frecuencia de pago<select name="frecuencia"><option value="mensual">Mensual</option><option value="quincenal">Cada 15 días</option><option value="diaria">Diaria</option></select></label><label>Tasa de interés (%)<input name="tasa" type="number" min="0" step="0.1" value="20" required></label><button class="primario" type="submit">Guardar préstamo</button></form></dialog>
+  <dialog id="pagoDialogo"><form id="pagoFormulario"><button type="button" id="cerrarPago" class="cerrar">×</button><p class="eyebrow">REGISTRAR RECAUDO</p><h2>Registrar pago</h2><p id="pagoDescripcion"></p><input name="prestamoId" type="hidden"><label>Monto recibido (COP)<input name="monto" type="text" inputmode="numeric" autocomplete="off" required placeholder="Escribe cualquier monto"></label><label>Nota opcional<input name="nota" placeholder="Ej. transferencia, efectivo..."></label><p id="pagoAviso" class="aviso"></p><button class="primario" type="submit">Guardar pago</button></form></dialog>
+  <dialog id="pagosDialogo"><div class="dialog-contenido"><button type="button" id="cerrarPagos" class="cerrar">×</button><p class="eyebrow">DETALLE</p><h2>Pagos registrados</h2><p id="pagosDescripcion"></p><div id="pagosLista"></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
